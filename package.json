@@ -1,0 +1,74 @@
+{
+  "name": "hookanvil",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Offline multi-provider webhook simulator, cryptographic signer, chaos tester & local Studio — zero ngrok, zero cloud login, zero runtime dependencies.",
+  "author": "Benedict Neil D. Bacud",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ben-bacs/hookanvil.git"
+  },
+  "homepage": "https://github.com/ben-bacs/hookanvil#readme",
+  "bugs": {
+    "url": "https://github.com/ben-bacs/hookanvil/issues"
+  },
+  "bin": {
+    "hookanvil": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "keywords": [
+    "webhook",
+    "webhooks",
+    "stripe",
+    "github",
+    "clerk",
+    "svix",
+    "shopify",
+    "slack",
+    "linear",
+    "paddle",
+    "lemonsqueezy",
+    "resend",
+    "twilio",
+    "discord",
+    "chaos-testing",
+    "cli",
+    "offline",
+    "simulator",
+    "hmac",
+    "ed25519",
+    "testing"
+  ]
+}

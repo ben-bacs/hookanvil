@@ -1,0 +1,31 @@
+name: Add Webhook Provider
+description: Propose or request a new webhook provider plugin for HookAnvil.
+title: "provider: "
+labels: ["provider", "enhancement"]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider name
+      placeholder: e.g. Postmark, Sentry, Intercom, PayPal
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Official webhook signature docs URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: signing
+    attributes:
+      label: Signature algorithm & header names
+      placeholder: Describe the HMAC / Ed25519 scheme, timestamp header, and signed payload format.
+    validations:
+      required: true
+  - type: textarea
+    id: events
+    attributes:
+      label: Key events & scenarios to include
+      placeholder: e.g. event.created, event.updated, lifecycle scenario...
