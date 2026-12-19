@@ -180,23 +180,16 @@ export function renderStudioHtml(): string {
     .local-led {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
       font-family: var(--mono);
       font-size: 10.5px;
+      font-weight: 600;
       color: var(--ink-muted);
-      padding: 2px 7px;
+      padding: 2px 8px;
       border: 1px solid var(--seam);
+      border-left: 2.5px solid var(--verified);
       border-radius: 2px;
       background: var(--bay);
       white-space: nowrap;
-    }
-
-    .led-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--verified);
-      flex-shrink: 0;
     }
 
     .provider-rail {
@@ -632,9 +625,9 @@ export function renderStudioHtml(): string {
     }
 
     .c-led {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
+      width: 3px;
+      height: 10px;
+      border-radius: 1px;
       background: var(--seam-strong);
       flex-shrink: 0;
     }
@@ -647,7 +640,6 @@ export function renderStudioHtml(): string {
 
     .c-switch[aria-pressed="true"] .c-led {
       background: var(--armed-led);
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
     }
 
     /* Payload + Delivery Tape */
@@ -917,9 +909,9 @@ export function renderStudioHtml(): string {
     }
 
     .ch-led {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
+      width: 3px;
+      height: 10px;
+      border-radius: 1px;
       flex-shrink: 0;
     }
 
@@ -1226,7 +1218,7 @@ export function renderStudioHtml(): string {
           </svg>
         </div>
         <span class="brand-name">HookAnvil Studio</span>
-        <span class="local-led"><span class="led-dot" aria-hidden="true"></span>Local</span>
+        <span class="local-led">Local</span>
       </div>
 
       <div class="provider-rail" aria-label="Quick provider selector">
