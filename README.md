@@ -4,11 +4,14 @@
 
 **Zero ngrok. Zero cloud login. Zero vendor CLIs. Zero runtime dependencies.**
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Try_in_Browser-d9381e.svg)](https://ben-bacs.github.io/hookanvil/)
 [![CI](https://img.shields.io/github/actions/workflow/status/ben-bacs/hookanvil/ci.yml?branch=main&label=CI)](https://github.com/ben-bacs/hookanvil/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 [![Node >=20](https://img.shields.io/badge/node-%3E%3D20-339933.svg)](package.json)
 [![Providers: 12](https://img.shields.io/badge/providers-12-3b82f6.svg)](#supported-providers)
+
+**[Try the live interactive browser sandbox →](https://ben-bacs.github.io/hookanvil/)** *(real Web Crypto signatures, zero install)*
 
 ---
 

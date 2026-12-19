@@ -42,6 +42,7 @@
   },
   "scripts": {
     "build": "tsc",
+    "build:pages": "npm run build && node scripts/build-pages.mjs",
     "prepare": "npm run build",
     "dev": "tsx src/cli.ts",
     "test": "vitest run",
