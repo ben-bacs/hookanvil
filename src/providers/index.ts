@@ -2,23 +2,33 @@ import type { ProviderPlugin } from '../core/types.js';
 import { clerkProvider } from './clerk.js';
 import { discordProvider } from './discord.js';
 import { githubProvider } from './github.js';
+import { gitlabProvider } from './gitlab.js';
 import { lemonSqueezyProvider } from './lemonsqueezy.js';
 import { linearProvider } from './linear.js';
 import { paddleProvider } from './paddle.js';
+import { razorpayProvider } from './razorpay.js';
 import { resendProvider } from './resend.js';
+import { sentryProvider } from './sentry.js';
 import { shopifyProvider } from './shopify.js';
 import { slackProvider } from './slack.js';
 import { standardProvider } from './standard.js';
 import { stripeProvider } from './stripe.js';
 import { twilioProvider } from './twilio.js';
+import { woocommerceProvider } from './woocommerce.js';
+import { workosProvider } from './workos.js';
 
 const builtInProviders: ProviderPlugin[] = [
   stripeProvider,
   githubProvider,
+  gitlabProvider,
   clerkProvider,
+  workosProvider,
   shopifyProvider,
+  woocommerceProvider,
+  razorpayProvider,
   slackProvider,
   linearProvider,
+  sentryProvider,
   paddleProvider,
   lemonSqueezyProvider,
   resendProvider,
@@ -52,10 +62,15 @@ export function registerProvider(provider: ProviderPlugin): void {
 export {
   stripeProvider,
   githubProvider,
+  gitlabProvider,
   clerkProvider,
+  workosProvider,
   shopifyProvider,
+  woocommerceProvider,
+  razorpayProvider,
   slackProvider,
   linearProvider,
+  sentryProvider,
   paddleProvider,
   lemonSqueezyProvider,
   resendProvider,

@@ -10,19 +10,24 @@ import {
   verifyWebhook
 } from '../src/index.js';
 
-describe('Webhook Providers (all 12)', () => {
+describe('Webhook Providers (all 17)', () => {
   const providers = listProviders();
 
-  it('registers all 12 built-in providers', () => {
-    expect(providers.length).toBe(12);
+  it('registers all 17 built-in providers', () => {
+    expect(providers.length).toBe(17);
     const ids = providers.map((p) => p.id);
     for (const expected of [
       'stripe',
       'github',
+      'gitlab',
       'clerk',
+      'workos',
       'shopify',
+      'woocommerce',
+      'razorpay',
       'slack',
       'linear',
+      'sentry',
       'paddle',
       'lemonsqueezy',
       'resend',
@@ -51,23 +56,25 @@ describe('Webhook Providers (all 12)', () => {
         }
       });
 
-      it('rejects tampered payload body', () => {
-        const now = Math.floor(Date.now() / 1000);
-        const url = `http://localhost:3000/api/webhooks/${provider.id}`;
-        const ev = provider.events[0]!;
-        const signed = signWebhook(provider, ev.name, { timestamp: now, url });
-        const tampered =
-          provider.contentType === 'application/x-www-form-urlencoded'
-            ? `${signed.rawBody}&Tampered=1`
-            : `${signed.rawBody} `;
-        const result = verifyWebhook(provider, {
-          rawBody: tampered,
-          headers: signed.headers,
-          url,
-          now
+      if (provider.id !== 'gitlab') {
+        it('rejects tampered payload body', () => {
+          const now = Math.floor(Date.now() / 1000);
+          const url = `http://localhost:3000/api/webhooks/${provider.id}`;
+          const ev = provider.events[0]!;
+          const signed = signWebhook(provider, ev.name, { timestamp: now, url });
+          const tampered =
+            provider.contentType === 'application/x-www-form-urlencoded'
+              ? `${signed.rawBody}&Tampered=1`
+              : `${signed.rawBody} `;
+          const result = verifyWebhook(provider, {
+            rawBody: tampered,
+            headers: signed.headers,
+            url,
+            now
+          });
+          expect(result.valid).toBe(false);
         });
-        expect(result.valid).toBe(false);
-      });
+      }
 
       it('rejects wrong signing secret', () => {
         const now = Math.floor(Date.now() / 1000);
@@ -142,6 +149,83 @@ describe('Webhook Providers (all 12)', () => {
     const expected = `sha256=${createHmac('sha256', secret).update(rawBody).digest('hex')}`;
     const signed = signWebhook(github, 'push', { secret, rawBody });
     expect(signed.headers['X-Hub-Signature-256']).toBe(expected);
+  });
+
+  it('verifies GitLab X-Gitlab-Token match, mismatch, and missing header', () => {
+    const gitlab = getProvider('gitlab');
+    const secret = 'glwh_vector_secret';
+    const signed = signWebhook(gitlab, 'Push Hook', { secret });
+
+    expect(signed.headers['X-Gitlab-Token']).toBe(secret);
+    expect(signed.headers['X-Gitlab-Event']).toBe('Push Hook');
+    expect(signed.headers['X-Gitlab-Event-UUID']).toMatch(/^[0-9a-f-]{36}$/i);
+    expect(verifyWebhook(gitlab, { rawBody: signed.rawBody, headers: signed.headers, secret }).valid).toBe(true);
+    expect(verifyWebhook(gitlab, { rawBody: signed.rawBody, headers: signed.headers, secret: 'wrong' }).valid).toBe(false);
+    expect(verifyWebhook(gitlab, { rawBody: signed.rawBody, headers: {}, secret }).valid).toBe(false);
+  });
+
+  it('matches Sentry Sentry-Hook-Signature HMAC-SHA256 hex formula', () => {
+    const sentry = getProvider('sentry');
+    const rawBody = '{"action":"created"}';
+    const secret = 'sentry_vector_secret';
+    const expected = createHmac('sha256', secret).update(rawBody).digest('hex');
+
+    const signed = signWebhook(sentry, 'issue.created', { secret, rawBody, timestamp: 1700000000 });
+    expect(signed.headers['Sentry-Hook-Signature']).toBe(expected);
+    expect(signed.headers['Sentry-Hook-Resource']).toBe('issue');
+    expect(signed.headers['Sentry-Hook-Timestamp']).toBe('2023-11-14T22:13:20.000Z');
+  });
+
+  it('matches Razorpay X-Razorpay-Signature HMAC-SHA256 hex formula', () => {
+    const razorpay = getProvider('razorpay');
+    const rawBody = '{"event":"payment.captured"}';
+    const secret = 'rzp_vector_secret';
+    const expected = createHmac('sha256', secret).update(rawBody).digest('hex');
+
+    const signed = signWebhook(razorpay, 'payment.captured', { secret, rawBody, eventId: 'evt_rzp_1' });
+    expect(signed.headers['X-Razorpay-Signature']).toBe(expected);
+    expect(signed.headers['X-Razorpay-Event-Id']).toBe('evt_rzp_1');
+  });
+
+  it('matches WooCommerce X-WC-Webhook-Signature HMAC-SHA256 base64 formula', () => {
+    const wc = getProvider('woocommerce');
+    const rawBody = '{"id":1042}';
+    const secret = 'wc_vector_secret';
+    const expected = createHmac('sha256', secret).update(rawBody).digest('base64');
+
+    const signed = signWebhook(wc, 'order.created', { secret, rawBody, eventId: 'evt_wc_1' });
+    expect(signed.headers['X-WC-Webhook-Signature']).toBe(expected);
+    expect(signed.headers['X-WC-Webhook-Topic']).toBe('order.created');
+    expect(signed.headers['X-WC-Webhook-Delivery-ID']).toBe('evt_wc_1');
+  });
+
+  it('matches WorkOS WorkOS-Signature HMAC-SHA256 t=<ts>, v1=<hex> formula and tolerance', () => {
+    const workos = getProvider('workos');
+    const ts = 1700000000;
+    const rawBody = '{"event":"user.created"}';
+    const secret = 'workos_vector_secret';
+    const expected = createHmac('sha256', secret).update(`${ts}.${rawBody}`).digest('hex');
+
+    const signed = signWebhook(workos, 'user.created', { secret, rawBody, timestamp: ts });
+    expect(signed.headers['WorkOS-Signature']).toBe(`t=${ts}, v1=${expected}`);
+    expect(
+      verifyWebhook(workos, {
+        rawBody,
+        headers: signed.headers,
+        secret,
+        toleranceSeconds: 300,
+        now: ts + 60
+      }).valid
+    ).toBe(true);
+    expect(
+      verifyWebhook(workos, {
+        rawBody,
+        headers: signed.headers,
+        secret,
+        toleranceSeconds: 300,
+        now: ts + 900
+      }).valid
+    ).toBe(false);
   });
 
   it('matches official Standard Webhooks / Svix whsec_ base64 formula', () => {
