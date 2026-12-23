@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 [![Node >=20](https://img.shields.io/badge/node-%3E%3D20-339933.svg)](package.json)
-[![Providers: 12](https://img.shields.io/badge/providers-12-3b82f6.svg)](#supported-providers)
+[![Providers: 17](https://img.shields.io/badge/providers-17-3b82f6.svg)](#supported-providers)
 
 **[Try the live interactive browser sandbox →](https://ben-bacs.github.io/hookanvil/)** *(real Web Crypto signatures, zero install)*
 
@@ -51,7 +51,7 @@ Chaos Report — stripe:checkout.session.completed → http://localhost:3000/api
 
 | Feature | What it solves |
 | :--- | :--- |
-| **12 Built-In Providers** | Spec-accurate cryptographic signing & verification (HMAC-SHA256, HMAC-SHA1, Svix base64 `whsec_`, and real **Ed25519** for Discord) |
+| **17 Built-In Providers** | Spec-accurate cryptographic signing & verification (HMAC-SHA256, HMAC-SHA1, Svix base64 `whsec_`, static token, and real **Ed25519** for Discord) |
 | **Chaos Mode (`--chaos`)** | One flag tests forged signatures, tampered bodies, replay attacks, duplicate idempotency, out-of-order events & 3× concurrent race bursts |
 | **Lifecycle Scenarios** | Fires correlated multi-event chains (`checkout.session.completed` → `subscription.created` → `invoice.paid` → `subscription.deleted`) sharing consistent IDs |
 | **Signature Doctor** | Automatically diagnoses why your endpoint rejected a webhook (JSON re-serialization, `whsec_` decoding, clock skew, Twilio URL mismatch, Discord pubkey) |
@@ -66,7 +66,7 @@ Chaos Report — stripe:checkout.session.completed → http://localhost:3000/api
 ### No-install CLI (`npx`)
 
 ```bash
-# List all 12 providers, events, and scenarios
+# List all 17 providers, events, and scenarios
 npx hookanvil list
 
 # Launch the offline Web Studio on http://127.0.0.1:4173
@@ -132,10 +132,15 @@ await runScenario(stripe, 'subscription-lifecycle', {
 | :--- | :--- | :--- | :--- | :--- |
 | **Stripe** | `stripe` | `Stripe-Signature` | `HMAC-SHA256` (`t=<ts>,v1=<hex>`) | `subscription-lifecycle`, `payment-failure-recovery` |
 | **GitHub** | `github` | `X-Hub-Signature-256` | `HMAC-SHA256` (`sha256=<hex>`) | `pr-lifecycle` |
+| **GitLab** | `gitlab` | `X-Gitlab-Token` | Static secret token | — |
 | **Clerk** | `clerk` | `svix-signature` | Svix `HMAC-SHA256` (`v1,<base64>`) | `user-onboarding` |
+| **WorkOS** | `workos` | `WorkOS-Signature` | `HMAC-SHA256` (`t=<ts>, v1=<hex>`) | — |
 | **Shopify** | `shopify` | `X-Shopify-Hmac-Sha256` | `HMAC-SHA256` (`base64`) | `order-fulfillment` |
+| **WooCommerce** | `woocommerce` | `X-WC-Webhook-Signature` | `HMAC-SHA256` (`base64`) | — |
+| **Razorpay** | `razorpay` | `X-Razorpay-Signature` | `HMAC-SHA256` (`hex`) | — |
 | **Slack** | `slack` | `X-Slack-Signature` | `HMAC-SHA256` (`v0=<hex>`) | — |
 | **Linear** | `linear` | `Linear-Signature` | `HMAC-SHA256` (`hex`) | — |
+| **Sentry** | `sentry` | `Sentry-Hook-Signature` | `HMAC-SHA256` (`hex`) | — |
 | **Paddle** | `paddle` | `Paddle-Signature` | `HMAC-SHA256` (`ts=<ts>;h1=<hex>`) | `subscription-lifecycle` |
 | **Lemon Squeezy** | `lemonsqueezy` | `X-Signature` | `HMAC-SHA256` (`hex`) | — |
 | **Resend** | `resend` | `svix-signature` | Svix `HMAC-SHA256` (`v1,<base64>`) | — |

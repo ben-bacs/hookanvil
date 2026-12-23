@@ -21,11 +21,11 @@ describe('HookAnvil Studio Server', () => {
     expect(html).not.toContain('fonts.googleapis.com');
   });
 
-  it('lists all 12 providers via /api/providers', async () => {
+  it('lists all 17 providers via /api/providers', async () => {
     const res = await fetch(`${studio.url}/api/providers`);
     expect(res.status).toBe(200);
     const data = (await res.json()) as { providers: Array<{ id: string }> };
-    expect(data.providers.length).toBe(12);
+    expect(data.providers.length).toBe(17);
   });
 
   it('fires, runs chaos, runs scenario, replays, and exports against /api/sink', async () => {

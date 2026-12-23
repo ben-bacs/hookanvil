@@ -13,10 +13,10 @@ describe('CLI binary (dist/cli.js)', () => {
     expect(out.trim()).toBe('0.1.0');
   });
 
-  it('lists all 12 providers in JSON mode', () => {
+  it('lists all 17 providers in JSON mode', () => {
     const out = execFileSync(process.execPath, [cliPath, 'list', '--json'], { encoding: 'utf8' });
     const list = JSON.parse(out) as Array<{ id: string }>;
-    expect(list.length).toBe(12);
+    expect(list.length).toBe(17);
   });
 
   it('exports runnable curl snippets', () => {

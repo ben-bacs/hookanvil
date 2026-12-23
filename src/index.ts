@@ -24,17 +24,22 @@ export {
   discordProvider,
   getProvider,
   githubProvider,
+  gitlabProvider,
   lemonSqueezyProvider,
   linearProvider,
   listProviders,
   paddleProvider,
+  razorpayProvider,
   registerProvider,
   resendProvider,
+  sentryProvider,
   shopifyProvider,
   slackProvider,
   standardProvider,
   stripeProvider,
-  twilioProvider
+  twilioProvider,
+  woocommerceProvider,
+  workosProvider
 } from './providers/index.js';
 
 export { startListenerServer } from './receiver/echo.js';
